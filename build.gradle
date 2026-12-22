@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'io.github.plixo2'
-version = '3.4.16-SNAPSHOT-1'
+version = '3.4.16-1'
 
 project.ext.lwjglVersion = "3.4.1"
 project.ext.lwjglNatives = "natives-windows"

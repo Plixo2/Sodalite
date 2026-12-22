@@ -8,19 +8,28 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/// Annotation and values for a SINGLE mouse button.
-/// See [MouseButton] for the individual button values
+/// Annotation and values for a combination of mouse buttons, one bit per button.
+/// See [MouseButton] for the numbers of single buttons
 ///
 /// @see Mouse#isPressed
 /// @see MouseButton
 /// @sdlAPI SDL_MouseButtonFlags
-@MagicConstant(flagsFromClass = MouseButton.class)
+@MagicConstant(flagsFromClass = MouseButtonFlags.class)
 @Retention(RetentionPolicy.CLASS)
 @Target({ElementType.METHOD, ElementType.FIELD, ElementType.PARAMETER, ElementType.LOCAL_VARIABLE, ElementType.TYPE_USE})
 public @interface MouseButtonFlags {
 
-    BitMask.Int MASK = BitMask.ofInt(MouseButton.class);
+    /// @sdlAPI SDL_BUTTON_LMASK
+    int LEFT = 1 << (MouseButton.LEFT - 1);
+    /// @sdlAPI SDL_BUTTON_MMASK
+    int MIDDLE = 1 << (MouseButton.MIDDLE - 1);
+    /// @sdlAPI SDL_BUTTON_RMASK
+    int RIGHT = 1 << (MouseButton.RIGHT - 1);
+    /// @sdlAPI SDL_BUTTON_X1MASK
+    int X1 = 1 << (MouseButton.X1 - 1);
+    /// @sdlAPI SDL_BUTTON_X2MASK
+    int X2 = 1 << (MouseButton.X2 - 1);
 
-    // Flags are in the MouseButton class
+    BitMask.Int MASK = BitMask.ofInt(MouseButtonFlags.class);
 
 }
